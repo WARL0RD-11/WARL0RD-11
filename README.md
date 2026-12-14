@@ -25,14 +25,16 @@ src="https://avatars.githubusercontent.com/u/96386344?v=4"
 alt="Nishant Verma"
 />
 
-I am a **Gameplay Programmer** specializing in **Unreal Engine 5 and C++**, with a focus on building player-facing systems that remain modular, designer-friendly, performant, and maintainable throughout production.
+I am a **Gameplay Programmer** specializing in **Unreal Engine 5 and C++**, currently working as a **Lead Gameplay Programmer at Forbidden Kemono Studios**. I build modular gameplay systems that are maintainable for programmers, flexible for designers, and responsive for players.
 
-My work spans gameplay architecture, interaction systems, combat, artificial intelligence, multiplayer replication, UI and input workflows, inventory and equipment systems, traversal mechanics, and runtime development tools.
+My work spans gameplay architecture, multiplayer systems, AI, combat, player interaction, inventory and equipment, cross-platform input, and runtime development tools. On **Tavern Tycoon**, I lead gameplay architecture, review C++ code, mentor programmers, and migrate Blueprint-driven NPC behavior to event-driven C++ and Behavior Trees.
 
 * 🎓 Master’s in **Entertainment Arts and Engineering – Game Engineering** from the **University of Utah**
+* 👥 Former Graduate Teaching Assistant; mentored **6+ multidisciplinary teams** in Unreal Engine and C++ through code reviews, debugging, and milestone evaluations
 * 🎮 Worked on **Sticky Fingers**, a couch co-op heist game developed for **Nintendo Switch and Steam**
 * 🏆 Contributed to **Pivot**, a **GDC 2026 Alt.Ctrl finalist**
-* ⚔️ Building gameplay systems with **Gameplay Ability System**, replication, RPCs, and server-authoritative architecture
+* 🌐 Extended **Lyra Starter Game** with a replicated grid inventory, server-authoritative equipment, native QuickBar integration, and **Gameplay Ability System (GAS)**
+* ⚙️ Built NPC navigation, reservation, seating, economy, customer pooling, and replicated reputation systems with designer-facing Blueprint APIs
 * 🤖 Experienced with **GOAP**, Behavior Trees, State Machines, AI Perception, navigation, and decision-making systems
 * 🧩 Interested in the intersection of technical architecture, game feel, player agency, and rapid designer iteration
 * 💼 Open to gameplay, systems, and AI programming opportunities
@@ -49,8 +51,8 @@ My work spans gameplay architecture, interaction systems, combat, artificial int
 
 * Modular interaction frameworks
 * Combat and weapon systems
-* Inventory and equipment
-* Gameplay abilities and attributes
+* Spatial inventory and equipment
+* Gameplay abilities, effects, and attributes
 * Save and progression systems
 * Traversal and movement mechanics
 * Physics-based gameplay
@@ -67,8 +69,8 @@ My work spans gameplay architecture, interaction systems, combat, artificial int
 * Object ownership and lifetime management
 * Delegates and event-driven communication
 * Designer-facing configuration
-* Reusable gameplay modules
-* Debugging and profiling workflows
+* Object pooling and reusable gameplay modules
+* Debugging, profiling, and build automation
 
 </td>
 </tr>
@@ -78,13 +80,13 @@ My work spans gameplay architecture, interaction systems, combat, artificial int
 
 ### Artificial Intelligence
 
-* Goal-Oriented Action Planning
-* Behavior Trees
+* Goal-Oriented Action Planning (GOAP)
+* Custom and Unreal Behavior Trees
 * State Machines
 * Strategy-based decision-making
 * AI Perception and targeting
-* Navigation and steering
-* Combat and recovery behaviors
+* Navigation, reservations, and steering
+* Combat, movement cancellation, and recovery behaviors
 * AI visualization and debugging
 
 </td>
@@ -94,11 +96,11 @@ My work spans gameplay architecture, interaction systems, combat, artificial int
 
 * Server-authoritative gameplay
 * Gameplay replication
-* Remote Procedure Calls
-* Replicated components
-* Networked abilities
-* Client/server state synchronization
-* Replicated equipment visuals
+* Remote Procedure Calls (RPCs)
+* RepNotify and replicated components
+* Networked abilities and attributes
+* Client intent and server-side validation
+* Lyra Inventory, Equipment, and QuickBar integration
 * Multiplayer gameplay debugging
 
 </td>
@@ -125,6 +127,7 @@ My work spans gameplay architecture, interaction systems, combat, artificial int
 <div align="center">
 
 ![Gameplay Framework](https://img.shields.io/badge/Gameplay%20Framework-2563EB?style=for-the-badge)
+![Lyra](https://img.shields.io/badge/Lyra%20Starter%20Game-1D4ED8?style=for-the-badge)
 ![Enhanced Input](https://img.shields.io/badge/Enhanced%20Input-0369A1?style=for-the-badge)
 ![UMG](https://img.shields.io/badge/UMG%20%26%20UI-0E7490?style=for-the-badge)
 ![Replication](https://img.shields.io/badge/Gameplay%20Replication-7C3AED?style=for-the-badge)
@@ -148,19 +151,51 @@ My work spans gameplay architecture, interaction systems, combat, artificial int
 
 ## 🚀 Selected Projects
 
-### [Sticky Fingers](https://nishantverma11-portfolio.vercel.app/StickyFingers)
+### 🌐 [Server-Authoritative Inventory & Equipment System](https://github.com/WARL0RD-11/Server-Authoritative-Inventory-Equipment-System)
 
-A couch co-op heist game developed by a multidisciplinary team of 15 for Nintendo Switch and Steam.
+**Multiplayer Gameplay Systems — Unreal Engine 5, C++, Lyra, and GAS**
 
-My contributions included:
+A replicated, extraction-shooter-style inventory and equipment system built by extending Lyra rather than replacing its native gameplay architecture. Lyra remains the source of truth for item ownership; the custom grid layer manages spatial layout and routes player intent through the appropriate gameplay subsystems.
 
-* Modular object interaction and grabbing systems
-* Runtime input-device detection
-* Cross-platform UI prompt switching
-* Main menu, pause menu, settings, and level-selection workflows
-* Save data, progression, and level-unlock systems
-* Debugging utilities and milestone support
-* Audio composition and implementation support
+* Built an 8 × 6 spatial inventory with first-fit placement, rotation, rectangle overlap checks, and drag-and-drop UMG interactions.
+* Implemented reliable server RPCs for inventory actions, with server-side ownership, range, capacity, and placement validation.
+* Synchronized replicated grid and equipment state using RepNotify, with delegate-driven inventory UI updates.
+* Extended Lyra's data-driven item fragments and routed gear through its Equipment Manager and weapons through its native QuickBar, preserving firing, ammunition, and stat-tracking behavior.
+* Implemented GAS-driven utility abilities, healing cooldowns, a replicated grenade projectile, and a replicated movement-speed attribute connected to character movement through delegates.
+
+[**Source Code & Technical Documentation**](https://github.com/WARL0RD-11/Server-Authoritative-Inventory-Equipment-System) | [**Portfolio Breakdown**](https://nishantverma11-portfolio.vercel.app/LyraInventory)
+
+---
+
+### 🎮 [Sticky Fingers](https://nishantverma11-portfolio.vercel.app/StickyFingers)
+
+**Couch Co-op Heist Game — Unreal Engine 5, C++, Nintendo Switch, and PC**
+
+Developed by a multidisciplinary team of 15 for Nintendo Switch and Steam. My contributions included:
+
+* Modular C++ object interaction and grabbing systems.
+* Runtime input-device detection, dynamic UI prompts, and shared menu navigation across Switch, Xbox, and keyboard/mouse.
+* Main menu, pause menu, settings, and level-selection workflows.
+* Data-driven slot machine gameplay with delegate-based coordination.
+* Save data, progression, level-unlock tools, and developer debugging utilities.
+* Audio composition and implementation support.
+
+[**Source Code Showcase**](https://github.com/WARL0RD-11/StickyFingers-Gameplay-Programming) | [**Portfolio Breakdown**](https://nishantverma11-portfolio.vercel.app/StickyFingers)
+
+---
+
+### ⏳ [TimeManipulator](https://github.com/WARL0RD-11/TimeManipulator)
+
+**Runtime Time-Manipulation Plugin — Unreal Engine 5 and C++**
+
+Led a three-person team developing a modular runtime plugin for recording and restoring gameplay state, with local and global rewind and time dilation.
+
+* Implemented circular-buffer state recording and actor rewind.
+* Integrated global and per-actor time dilation with physics-state restoration.
+* Worked within a component-based rewind architecture that supports specialized handling of actor transforms, physics, animation, Niagara, and gameplay events.
+* Documented the plugin API to support integration and reuse.
+
+[**Source Code & Technical Documentation**](https://github.com/WARL0RD-11/TimeManipulator) | [**Portfolio Breakdown**](https://nishantverma11-portfolio.vercel.app/TimeManipulator)
 
 ---
 
@@ -168,11 +203,27 @@ My contributions included:
 
 **Top-Down Tank Combat and Runtime Level Editor — Unreal Engine 5 and C++**
 
-* Implemented player controls through the Command pattern and Enhanced Input
-* Developed GOAP-based AI for tanks and defensive towers
-* Created world states, actions, goals, planning logic, and runtime planner debugging
-* Built projectile weapons, target detection, line-of-sight checks, aiming, and recovery behaviors
-* Created a runtime level editor with grid placement, configurable properties, save/load support, and patrol-route authoring
+* Implemented player controls through the Command pattern and Enhanced Input.
+* Developed a custom Goal-Oriented Action Planning (GOAP) framework with cost-based planning, runtime replanning, and target evaluation for tanks and towers.
+* Built projectile weapons, health and damage systems, line-of-sight checks, turret alignment, and recovery behaviors.
+* Created a runtime level editor with grid placement, configurable properties, save/load support, and patrol-route authoring.
+* Built a data-driven spawning pipeline to reconstruct player-authored combat scenarios.
+
+[**Source Code & Technical Documentation**](https://github.com/WARL0RD-11/TikkiTaka) | [**Portfolio Breakdown**](https://nishantverma11-portfolio.vercel.app/TikkiTaka)
+
+---
+
+### 🔧 [UnrealSync](https://github.com/WARL0RD-11/UnrealSync)
+
+**Developer Tooling and Build Automation — Git, PowerShell, and Unreal Engine**
+
+A Windows-first, Git-hook utility that automates local Unreal project cleanup, project-file regeneration, and Editor builds after relevant source changes.
+
+* Uses configurable watched paths to skip unnecessary rebuilds after asset-only changes.
+* Supports project and Editor-target detection, dry runs, cleanup profiles, and local build logs.
+* Helps address stale generated build artifacts and reduce repetitive manual development workflows.
+
+[**Source Code & Setup Guide**](https://github.com/WARL0RD-11/UnrealSync)
 
 ---
 
@@ -180,13 +231,11 @@ My contributions included:
 
 **Rendering, Tools, Asset Pipelines, Audio, and Gameplay**
 
-* Extended an existing C++ engine with Direct3D and OpenGL rendering paths
-* Implemented custom mesh and shader workflows
-* Created a Maya plugin for exporting meshes into the engine
-* Built reusable mesh, shader, audio, and AI asset builders
-* Developed and integrated a custom engine-level audio system
-* Integrated an externally developed AI system into the engine architecture
-* Built multiple playable projects on top of the shared engine modules
+* Extended an existing C++ engine with Direct3D and OpenGL rendering paths.
+* Implemented custom mesh and shader workflows and a Maya mesh-export plugin.
+* Built reusable mesh, shader, audio, and AI asset builders.
+* Developed and integrated a custom engine-level audio system.
+* Integrated an externally developed AI system and built playable projects using shared engine modules.
 
 ---
 
@@ -198,14 +247,15 @@ A multiplayer gameplay project focused on replicated combat, client/server commu
 
 ## 🎯 Additional Game Work
 
+### 🏆 [Pivot!](https://nishantverma11-portfolio.vercel.app/PIVOT)
 
-### [Pivot](https://nishantverma11-portfolio.vercel.app/PIVOT)
+**GDC 2026 Alt.Ctrl Finalist — Alternative-Controller Game**
 
 An alternative-controller game in which players physically move a couch-shaped controller to guide a virtual couch through an obstacle course while escaping a giant skull.
 
-* Selected as a **GDC 2026 Alt.Ctrl finalist**
-* Developed in a multidisciplinary student team
-* Combined physical interaction, unconventional input, gameplay feedback, and spectacle-driven design
+* Selected as a **GDC 2026 Alt.Ctrl finalist**.
+* Implemented gyroscope-driven controls, sensor filtering, and spline-based movement integration.
+* Addressed collision, movement, and game-feel issues within a multidisciplinary student team.
 
 ## 💡 Engineering Approach
 
@@ -221,7 +271,9 @@ struct FGameplayProgrammer
         TEXT("Gameplay Systems"),
         TEXT("Gameplay Architecture"),
         TEXT("Artificial Intelligence"),
-        TEXT("Multiplayer Replication"),
+        TEXT("Server-Authoritative Multiplayer"),
+        TEXT("Gameplay Ability System"),
+        TEXT("Framework Integration"),
         TEXT("Player Controls"),
         TEXT("UI and Input"),
         TEXT("Tools and Debugging")
